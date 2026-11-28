@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabLend – Laboratory Equipment Borrowing System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">LabLend</div>
+          <div class="brand-sub">Equipment System</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn active" data-page="dashboard">
+          <svg viewBox="0 0 20 20" class="fill"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-page="borrow">
+          <svg viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M10 6.5v7M6.5 10h7"/></svg>
+          Borrow
+        </button>
+        <button class="nav-btn" data-page="transactions">
+          <svg viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M6.5 7.5h7M6.5 10.5h7M6.5 13.5h4"/></svg>
+          Transactions
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="hours-card">
+          <div class="label">LAB HOURS</div>
+          <div class="hours">7:30 AM – 6:00 PM</div>
+          <div class="room">Room 201 · ICT Building</div>
+        </div>
+        <button class="logout-btn" id="logout-btn">
+          <svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M14 8l5 4-5 4M19 12H9"/></svg>
+          LOG OUT
+        </button>
+        <button id="reset-btn" class="reset-link">reset demo data</button>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN AREA ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">HELLO, CUSTODIAN.</h1>
+          <p id="page-sub" class="muted">every borrowed item, accounted for.</p>
+        </div>
+        <div class="topbar-right">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+            <input id="search" type="text" placeholder="search student or item">
+          </label>
+          <svg class="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 1.5h-15zM10 20h4"/></svg>
+          <div class="avatar">LC</div>
+          <div class="user"><strong>Lab Custodian</strong><span>custodian</span></div>
+        </div>
+      </header>
+
+      <div id="message" class="message hidden"></div>
+
+      <!-- ---------- DASHBOARD ---------- -->
+      <section id="dashboard" class="page">
+        <div class="dash-grid">
+          <div>
+            <div class="stats">
+              <div class="stat soft"><span>TOTAL ITEMS</span><div><strong id="stat-total">0</strong><em>in the laboratory</em></div></div>
+              <div class="stat white"><span>AVAILABLE</span><div><strong id="stat-available">0</strong><em>ready to borrow</em></div></div>
+              <div class="stat navy"><span>BORROWED</span><div><strong id="stat-borrowed">0</strong><em>currently out</em></div></div>
+            </div>
+            <div class="section-head">
+              <h3>EQUIPMENT <span class="muted" id="equip-count"></span></h3>
+            </div>
+            <div id="equipment-list" class="equip-list"></div>
+          </div>
+
+          <div>
+            <h2 class="side-title">AVAILABILITY</h2>
+            <div id="availability" class="availability"></div>
+            <div class="activity">
+              <div class="activity-text">
+                <div class="label light">ACTIVITY IN THE LAB</div>
+                <div class="activity-head">
+                  <span class="clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+                  <span id="items-out">0 ITEMS OUT</span>
+                </div>
+                <div id="activity-list"></div>
+                <button class="pill white-pill" data-goto="transactions">GO TO TRANSACTIONS →</button>
+              </div>
+              <div class="bars" id="activity-bars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- BORROW FORM ---------- -->
+      <section id="borrow" class="page hidden">
+        <div class="borrow-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>NEW TRANSACTION</h3>
+                <p class="muted small">All fields are required</p>
+              </div>
+              <span class="pill soft-pill" id="next-id">TXN-001</span>
+            </div>
+            <form id="borrow-form" novalidate>
+              <label for="student-name">Student name</label>
+              <input id="student-name" type="text" placeholder="e.g. Maria Santos">
+
+              <label for="student-id">Student ID</label>
+              <input id="student-id" type="text" placeholder="e.g. 2023-00456">
+
+              <label for="equipment">Equipment</label>
+              <div class="select-wrap">
+                <img id="equip-thumb" class="thumb hidden" alt="">
+                <select id="equipment"></select>
+              </div>
+
+              <label for="quantity">Quantity</label>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" id="qty-minus">–</button>
+                  <input id="quantity" type="number" min="1" step="1" value="1">
+                  <button type="button" id="qty-plus" class="dark">+</button>
+                </div>
+                <span class="muted small" id="qty-hint"></span>
+              </div>
+
+              <div id="form-error" class="form-error hidden"></div>
+
+              <div class="form-buttons">
+                <button type="button" id="clear-btn" class="pill outline-pill big">CLEAR</button>
+                <button type="submit" class="pill navy-pill big">CONFIRM</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="borrow-side">
+            <div class="selected-card">
+              <div class="label light">SELECTED ITEM</div>
+              <div class="selected-body">
+                <img id="sel-photo" class="sel-photo" alt="">
+                <div>
+                  <div id="sel-name" class="sel-name">—</div>
+                  <div id="sel-tag" class="sel-tag">choose an equipment</div>
+                  <div><strong id="sel-avail" class="sel-avail"></strong> <span id="sel-of" class="sel-tag"></span></div>
+                </div>
+              </div>
+              <div class="bar dark-bar"><div id="sel-bar"></div></div>
+              <div id="sel-after" class="sel-after"></div>
+            </div>
+            <div class="rules-card">
+              <h3>BORROWING RULES</h3>
+              <div class="rule"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><strong>Fill in every field</strong><span>name, ID, item and quantity</span></div></div>
+              <div class="rule"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><strong>Stay within the stock</strong><span>requests above stock are rejected</span></div></div>
+              <div class="rule"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><strong>Whole numbers only</strong><span>no 0, negatives or decimals</span></div></div>
+              <div class="rule"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><strong>Return on the same day</strong><span>custodian marks it as returned</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- TRANSACTION RECORDS ---------- -->
+      <section id="transactions" class="page hidden">
+        <div class="trans-grid">
+          <div class="card">
+            <h3>BORROWING RECORDS</h3>
+            <p class="muted small" id="today-date"></p>
+            <div class="filters">
+              <button class="pill filter active" data-filter="all">ALL</button>
+              <button class="pill filter" data-filter="Borrowed">BORROWED</button>
+              <button class="pill filter" data-filter="Returned">RETURNED</button>
+            </div>
+            <div class="table">
+              <div class="t-head">
+                <span>ID</span><span>STUDENT</span><span>ITEM</span><span>QTY</span><span>DATE</span><span>STATUS</span><span></span>
+              </div>
+              <div id="transaction-rows"></div>
+            </div>
+            <p class="muted small" id="showing"></p>
+          </div>
+
+          <div class="trans-side">
+            <div class="still-out">
+              <div class="label light">STILL OUT</div>
+              <div class="big-num"><strong id="still-out-count">0</strong> <span>transactions</span></div>
+              <div id="still-out-list"></div>
+            </div>
+            <div class="today-card">
+              <h3>TODAY</h3>
+              <div class="today-item"><div><span>BORROWED</span><strong id="today-borrowed">0</strong></div><div class="ring" id="ring-borrowed"></div></div>
+              <div class="today-item"><div><span>RETURNED</span><strong id="today-returned">0</strong></div><div class="ring" id="ring-returned"></div></div>
+              <div class="today-item"><div><span>REJECTED</span><strong id="today-rejected">0</strong></div><div class="ring" id="ring-rejected"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="inventory.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
